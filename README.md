@@ -620,27 +620,121 @@ exit=143
 
 | | |
 |---|---|
-| Коміт | |
-| Образ | `ghcr.io/kenzoutenma/kpz-app:<tag>` |
-| Дайджест | |
-| Посилання на пакет | |
+| Коміт | `af72549` |
+| Образ | `ghcr.io/kenzoutenma/kpz-app:af72549` |
+| Дайджест | `sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565` |
+| Посилання на пакет | https://github.com/users/kenzoutenma/packages/container/package/kpz-app |
+
+> Перша спроба `docker push` завершилась помилкою `error from registry: denied`. Шари завантажились, але registry відхилив маніфест. Після нового токена з правом `write:packages` і повторного `docker login` push завершився успішно. Нижче наведено вивід успішної спроби. Рядки `Waiting` прибрано.
 
 ```
-вивід docker push
+$ docker tag kpz-app:multi ghcr.io/kenzoutenma/kpz-app:af72549
+$ docker push ghcr.io/kenzoutenma/kpz-app:af72549
+The push refers to repository [ghcr.io/kenzoutenma/kpz-app]
+e8aec582d974: Layer already exists
+be72b960c918: Layer already exists
+44136fa355b3: Already exists
+777dcf939928: Already exists
+534dd0450f15: Layer already exists
+f7dee4f7bf1d: Layer already exists
+8ae3b49e5eec: Layer already exists
+faf997e87641: Layer already exists
+d3c325e26e1b: Layer already exists
+af72549: digest: sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565 size: 856
 ```
 
 | Публікація `demo` | Дайджест |
 |---|---|
-| перша | |
-| друга | |
+| перша | `sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565` |
+| друга | `sha256:944ea6ac1809e603a8ea630269e9c7a7b18510202c990469c1a2c2f66710a973` |
+
+<details><summary>Вивід публікацій demo</summary>
 
 ```
-вивід docker pull за першим дайджестом
+$ docker tag kpz-app:multi ghcr.io/kenzoutenma/kpz-app:demo
+$ docker push ghcr.io/kenzoutenma/kpz-app:demo
+The push refers to repository [ghcr.io/kenzoutenma/kpz-app]
+777dcf939928: Already exists
+44136fa355b3: Already exists
+e8aec582d974: Layer already exists
+be72b960c918: Layer already exists
+f7dee4f7bf1d: Layer already exists
+534dd0450f15: Layer already exists
+d3c325e26e1b: Layer already exists
+8ae3b49e5eec: Layer already exists
+faf997e87641: Layer already exists
+demo: digest: sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565 size: 856
+```
+
+Зміна коду: у `app/server.js` значення поля `sand` змінено з `false` на `true`.
+
+```
+$ docker build -q -f Dockerfile.multi -t kpz-app:multi .
+sha256:944ea6ac1809e603a8ea630269e9c7a7b18510202c990469c1a2c2f66710a973
+$ docker tag kpz-app:multi ghcr.io/kenzoutenma/kpz-app:demo
+$ docker push ghcr.io/kenzoutenma/kpz-app:demo
+The push refers to repository [ghcr.io/kenzoutenma/kpz-app]
+e8aec582d974: Layer already exists
+be72b960c918: Layer already exists
+44136fa355b3: Already exists
+534dd0450f15: Layer already exists
+f7dee4f7bf1d: Layer already exists
+faf997e87641: Layer already exists
+d3c325e26e1b: Layer already exists
+e188bd7e0425: Pushed
+423e2086fd4f: Pushed
+demo: digest: sha256:944ea6ac1809e603a8ea630269e9c7a7b18510202c990469c1a2c2f66710a973 size: 856
+```
+
+</details>
+
+```
+$ docker rmi ghcr.io/kenzoutenma/kpz-app:af72549 ghcr.io/kenzoutenma/kpz-app:demo
+Untagged: ghcr.io/kenzoutenma/kpz-app:af72549
+Deleted: sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565
+Untagged: ghcr.io/kenzoutenma/kpz-app:demo
+$ docker pull ghcr.io/kenzoutenma/kpz-app@sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565
+ghcr.io/kenzoutenma/kpz-app@sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565: Pulling from kenzoutenma/kpz-app
+8ae3b49e5eec: Pulling fs layer
+e8aec582d974: Pulling fs layer
+f7dee4f7bf1d: Pulling fs layer
+be72b960c918: Pulling fs layer
+534dd0450f15: Pulling fs layer
+d3c325e26e1b: Pulling fs layer
+faf997e87641: Pulling fs layer
+f7dee4f7bf1d: Already exists
+534dd0450f15: Already exists
+d3c325e26e1b: Already exists
+44136fa355b3: Already exists
+be72b960c918: Already exists
+faf997e87641: Already exists
+8ae3b49e5eec: Already exists
+e8aec582d974: Already exists
+8ae3b49e5eec: Pull complete
+777dcf939928: Download complete
+Digest: sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565
+Status: Downloaded newer image for ghcr.io/kenzoutenma/kpz-app@sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565
+ghcr.io/kenzoutenma/kpz-app@sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565
+```
+
+Перевірка вмісту:
+
+```
+$ docker run --rm ghcr.io/kenzoutenma/kpz-app@sha256:c8c539c25c0bb488a405f0589992b38cae04c337f32aa07917b7560d87223565 grep sand server.js
+  res.json({ token: process.env.KPZ_DELTA, hostname: os.hostname(), sand: false });
+$ docker run --rm ghcr.io/kenzoutenma/kpz-app:demo grep sand server.js
+  res.json({ token: process.env.KPZ_DELTA, hostname: os.hostname(), sand: true });
 ```
 
 **Що отримає користувач за тегом demo і чому таке розгортання не відтворюване.**
 
+> Користувач отримає образ, на який тег `demo` вказує в момент `docker pull`. Зараз це друга версія з дайджестом `944ea6ac…` і полем `sand: true`.
 >
+> Тег є змінним посиланням на образ. Кожен `docker push` з тим самим тегом переносить тег на новий образ. Перша і друга публікації `demo` мають різні дайджести. Отже, команда `docker pull …:demo` дає різний образ у різний час.
+>
+> Тому розгортання за тегом `demo` не є відтворюваним. Два сервери, які завантажили образ у різний час, можуть виконувати різний код.
+>
+> Дайджест є хешем вмісту маніфесту. Дайджест завжди вказує на один і той самий образ. Завантаження за дайджестом `c8c539c2…` повернуло першу версію з полем `sand: false`, хоча тег `demo` вже вказує на другу версію.
 
 ---
 
@@ -663,5 +757,5 @@ exit=143
 | 4 | так | Claude Code | Dockerfile.multi, пояснення |
 | 5 | так | Claude Code | пояснення |
 | 6 | так | Claude Code | виміри, пояснення |
-| 7 | | | |
+| 7 | так | Claude Code | виконання команд, пояснення |
 | Текст звіту | так | Claude Code | заповнення бланка |
